@@ -1,8 +1,9 @@
-import {Circle, Gradient, Img, makeScene2D, Rect, Txt} from '@motion-canvas/2d';
+import {Circle, Gradient, Img, Latex, Layout, makeScene2D, Rect, Txt} from '@motion-canvas/2d';
 import {beginSlide, createRef, Vector2, waitFor} from '@motion-canvas/core';
 import logo from '../../images/logo.png';
 
 export default makeScene2D(function* (view) {
+
   const gradient = new Gradient({
     type: 'radial',
     fromRadius: 100,
@@ -36,14 +37,39 @@ export default makeScene2D(function* (view) {
     ]);
   }
 
-
-  view.add(bg);
-  const mainLogo = <Img src={logo} scale={1} position={[view.size.x()/2,0]} />;
-
-  view.add(mainLogo);
+  {
+    view.add(bg);
+    // Main logo
+    view.add(<Img src={logo} scale={1} position={[view.size.x()/2,0]} />);
+    view.add(
+      <Layout 
+        position={[-400,0]} 
+        direction={"column"}
+        layout>
+        <Txt text={"Knuth Bendix EGraph"} textAlign={"left"} fontSize={100} fill={'black'} />
+        <Txt text={"Marcel Ullrich"} textAlign={"left"} fontSize={70} fill={'black'} />
+      </Layout>
+    );
+  }
 
   yield* reset("Start");
   // Slide 1
+
+  {
+    const expression = createRef<Latex>();
+    const expressionNode = <Latex ref={expression}
+      tex={""} 
+      position={[-500, -400]} 
+      fontSize={50} 
+      fill={'black'} 
+    />;
+    view.add(expressionNode);
+    expression().tex("M(G(I(B), M(F(A),G(B))))")
+    yield* expression().tex(String.raw`g(B^{-1})\cdot (f(A)\cdot g(B))`,1)
+
+  }
+
+
   yield* waitFor(1);
 
   yield* reset();
